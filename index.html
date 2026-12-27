@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ZeroBudget Studio | Free AI workflow builder</title>
+<style>
+:root{--bg:#0b1020;--panel:#121b2e;--panel2:#18243b;--ink:#edf3ff;--muted:#a8b5cb;--line:#2b3a56;--mint:#8ce1c4;--amber:#ffd58a}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 75% -10%,#24415c 0,transparent 42%),var(--bg);color:var(--ink);font:15px/1.55 system-ui,-apple-system,Segoe UI,sans-serif}.wrap{max-width:1120px;margin:auto;padding:26px 20px 60px}.nav{display:flex;justify-content:space-between;align-items:center;gap:14px}.brand{font-weight:850;font-size:20px;letter-spacing:-.4px}.tag{color:var(--mint);border:1px solid #39685d;border-radius:99px;padding:5px 11px;font-size:12px}h1{font-size:clamp(36px,6vw,62px);line-height:1.02;letter-spacing:-2px;margin:48px 0 12px;max-width:800px}h1 em{font-style:normal;color:var(--mint)}.lead{font-size:17px;color:var(--muted);max-width:730px}.layout{display:grid;grid-template-columns:320px 1fr;gap:18px;margin-top:30px}.panel{background:linear-gradient(150deg,var(--panel),#10182a);border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:0 16px 40px #0002}.panel h2{font-size:18px;margin:0 0 14px}label{display:block;color:var(--muted);font-size:13px;margin:15px 0 7px}select{width:100%;background:#0c1526;border:1px solid var(--line);color:var(--ink);padding:12px;border-radius:10px;font:inherit}button{cursor:pointer;border:0;border-radius:10px;padding:12px 16px;font:inherit;font-weight:750;background:var(--mint);color:#082019}.secondary{background:transparent;border:1px solid var(--line);color:var(--ink)}.wide{width:100%;margin-top:20px}.muted{color:var(--muted)}.small{font-size:12px}.outhead{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}.outhead p{margin:3px 0;color:var(--muted)}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:18px 0}.stat{background:#0c1526;border:1px solid var(--line);padding:12px;border-radius:12px}.stat strong{display:block;font-size:18px}.stat span{font-size:11px;color:var(--muted)}.step{background:var(--panel2);border:1px solid var(--line);border-radius:13px;padding:14px;margin:10px 0}.step b{color:var(--mint);font-size:11px;letter-spacing:.8px}.step h3{margin:3px 0 5px;font-size:16px}.step p{color:var(--muted);margin:0 0 10px}.links{display:flex;flex-wrap:wrap;gap:7px}.links a,.source{color:var(--mint);text-decoration:none;border:1px solid #34584f;border-radius:8px;padding:5px 9px;font-size:12px}.toolgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:14px}.tool{border:1px solid var(--line);border-radius:12px;padding:13px;background:#0d1628}.tool h3{font-size:15px;margin:0 0 5px}.tool p{font-size:13px;color:var(--muted);margin:0 0 9px}.status{display:inline-block;font-size:10px;border-radius:99px;padding:3px 7px;margin-bottom:7px;background:#263e38;color:var(--mint)}.status.warn{background:#40341e;color:var(--amber)}.notice{background:#2c2619;border:1px solid #68532c;color:#ffe5b1;padding:12px 14px;border-radius:12px;margin-top:15px;font-size:13px}.good{background:#102820;border-color:#285344;color:#c9f5e5}.empty{text-align:center;color:var(--muted);padding:44px 12px}.footer{border-top:1px solid var(--line);margin-top:25px;padding-top:16px;color:var(--muted);font-size:12px}.footer a{color:var(--mint)}@media(max-width:760px){.layout{grid-template-columns:1fr}.toolgrid{grid-template-columns:1fr}.stats{grid-template-columns:1fr}.outhead{display:block}}
+</style>
+</head>
+<body><main class="wrap">
+<header class="nav"><div class="brand">✦ ZeroBudget Studio</div><div class="tag">Prototype · v2</div></header>
+<h1>Make the thing.<br><em>Skip the subscriptions.</em></h1>
+<p class="lead">A practical workflow builder for people who want to create videos, presentations or digital books on a tiny budget. Choose an outcome and get a step-by-step plan, tool links and caveats.</p>
+<div class="layout">
+<section class="panel">
+<h2>Build your workflow</h2>
+<label for="goal">What are you making?</label>
+<select id="goal"><option value="video">Faceless documentary / YouTube video</option><option value="slides">Professional presentation</option><option value="ebook">Ebook or printable activity book</option></select>
+<label for="budget">Maximum budget</label>
+<select id="budget"><option value="0">AED 0 — free tools only</option><option value="25">Up to AED 25</option><option value="75">Up to AED 75</option></select>
+<label for="level">Experience</label>
+<select id="level"><option value="beginner">Beginner — explain each step</option><option value="experienced">I know the basics</option></select>
+<label for="output">Project size</label>
+<select id="output"><option value="short">Small / short project</option><option value="standard">Standard project</option><option value="large">Long / detailed project</option></select>
+<button class="wide" id="build">Build my workflow →</button>
+<p class="small muted">Your choices are processed locally in this browser. No account or file upload is required.</p>
+</section>
+<section class="panel" aria-live="polite">
+<div class="outhead"><div><h2 id="title">Your workflow will appear here</h2><p id="subtitle">Choose a goal and build a plan.</p></div><button class="secondary" id="copy" hidden>Copy</button></div>
+<div id="outputArea" class="empty">Select your project to get started.</div>
+</section>
+</div>
+<div class="notice"><b>Accuracy notice:</b> Free plans, credits, watermarks and commercial-use rules change. This prototype only labels a plan as verified when we have a current official provider source. Always re-check terms before publishing or monetizing content.</div>
+<div class="footer">
+<strong>Sources checked 27 Dec 2026:</strong>
+<a href="https://runway.com/pricing" target="_blank" rel="noopener">Runway pricing</a> ·
+<a href="https://help.runwayml.com/hc/en-us/articles/50404627334547-Free-plan-details" target="_blank" rel="noopener">Runway free-plan details</a> ·
+<a href="https://www.adobe.com/express/create/presentation" target="_blank" rel="noopener">Adobe Express presentation maker</a>.
+<br>Independent project; not affiliated with listed providers. No tool is endorsed or guaranteed to remain free.
+</div>
+</main>
+<script>
+const flows={
+video:{title:"Faceless documentary workflow",desc:"Use free editing and research tools first; treat generated cinematic footage as optional rather than assuming it is unlimited.",steps:[
+["Research the story","Start with a narrow question, gather primary sources, and keep a source list. Use an AI assistant to structure the story, then verify each factual claim.","https://chatgpt.com/","https://www.perplexity.ai/"],
+["Write narration and shot list","Break the script into short scenes. For each scene, describe the action, camera movement, location, and intended duration. This makes production more efficient."],
+["Find visuals","Use footage you created yourself or assets whose licences permit your intended use. Check attribution and commercial terms for every clip; don't assume all free stock is unrestricted.","https://www.pexels.com/videos/","https://pixabay.com/videos/"],
+["Generate optional AI clips","Runway's free plan currently has 125 one-time credits, 5GB storage and watermarked outputs. It is a limited test allowance, not a monthly free plan. Check model access and cost before generating.","https://runway.com/pricing","https://help.runwayml.com/hc/en-us/articles/50404627334547-Free-plan-details"],
+["Narrate and edit","For a no-cost route, record your own narration and use a free editor. Check music and sound-effect licences separately.","https://www.audacityteam.org/","https://www.blackmagicdesign.com/products/davinciresolve"],
+["Publish and review","Use an accurate title and thumbnail. Check retention, viewer feedback and factual accuracy before making the next episode."]
+],checks:["Runway free exports are watermarked; don't plan a watermark-free production around the free tier.","AI footage may cost credits per second and failed generations may consume credits.","Use original research and editing; avoid repetitive mass-produced content."]},
+slides:{title:"Professional presentation workflow",desc:"Create and export a deck without subscribing to a premium slide service.",steps:[
+["Define the decision","Write the audience, purpose, core message and decision you want the audience to make."],
+["Research and structure","Collect primary evidence and build a narrative before designing slides. Verify every statistic and citation.","https://www.perplexity.ai/","https://chatgpt.com/"],
+["Create the deck","Adobe Express offers a free online presentation maker with PowerPoint and PDF export. Check which templates and assets are free before use.","https://www.adobe.com/express/create/presentation"],
+["Build charts","Use your actual data and label units, periods and sources. Prefer one clear message per slide."],
+["Quality check","Review text size, contrast, source links, chart labels and export appearance on a second screen."]
+],checks:["Free plan features and asset licences can differ; inspect the specific asset licence.","Never upload confidential company information to a public AI service without approval."]},
+ebook:{title:"Ebook or printable activity-book workflow",desc:"Create a useful, original PDF before spending on print-on-demand or marketplace subscriptions.",steps:[
+["Validate the buyer problem","Choose a specific audience and occasion. Search competing products and review recent buyer feedback before creating pages.","https://trends.google.com/","https://www.etsy.com/"],
+["Plan the content","Build a page-by-page outline. Include varied activities, clear instructions and answer keys where appropriate."],
+["Create original artwork","Use your own drawings or assets with explicit commercial-use permission. Avoid copyrighted characters, logos and imitations." ,"https://krita.org/","https://www.canva.com/"],
+["Lay out and export","Use consistent page sizes, safe margins, legible fonts and printer-friendly backgrounds. Export PDF and inspect every page."],
+["Test before listing","Print a sample. Check spelling, puzzle solutions, age suitability and image quality. Prepare accurate preview images."]
+],checks:["Don't use trademarked characters or unlicensed illustrations.","Check each platform's AI-content disclosure rules before publishing.","Do not build a large catalogue before validating demand."]}
+};
+function build(){
+const goal=document.querySelector("#goal").value,budget=+document.querySelector("#budget").value,level=document.querySelector("#level").value,size=document.querySelector("#output").value,f=flows[goal];
+let steps=[...f.steps];if(size==="short")steps=steps.slice(0,Math.min(4,steps.length));if(size==="large"&&goal==="video")steps.push(["Create a repeatable production checklist","Save prompts, source links, project files and quality checks so the next episode is faster."]);
+document.querySelector("#title").textContent=f.title;document.querySelector("#subtitle").textContent=f.desc;document.querySelector("#copy").hidden=false;
+const budgetText=budget===0?"AED 0 — free-only route":`Maximum spend AED ${budget}`;
+const intro=`<div class="stats"><div class="stat"><strong>${steps.length}</strong><span>workflow stages</span></div><div class="stat"><strong>${budgetText}</strong><span>budget ceiling</span></div><div class="stat"><strong>${level==="beginner"?"Guided":"Flexible"}</strong><span>experience</span></div></div>`;
+const body=steps.map((s,i)=>`<article class="step"><b>STEP ${String(i+1).padStart(2,"0")}</b><h3>${s[0]}</h3><p>${s[1]}</p><div class="links">${s.slice(2).map((u,j)=>`<a href="${u}" target="_blank" rel="noopener">Open resource ${j+1} ↗</a>`).join("")}</div></article>`).join("");
+const checks=`<div class="notice good"><b>Before publishing</b><ul>${f.checks.map(x=>`<li>${x}</li>`).join("")}</ul></div>`;
+document.querySelector("#outputArea").className="";document.querySelector("#outputArea").innerHTML=intro+body+checks;
+window.planText=f.title+"\n"+f.desc+"\n\n"+steps.map((s,i)=>`${i+1}. ${s[0]}\n${s[1]}\n${s.slice(2).join("\n")}`).join("\n\n")+"\n\n"+f.checks.join("\n");
+}
+document.querySelector("#build").addEventListener("click",build);
+document.querySelector("#copy").addEventListener("click",async()=>{try{await navigator.clipboard.writeText(window.planText);document.querySelector("#copy").textContent="Copied";setTimeout(()=>document.querySelector("#copy").textContent="Copy",1200)}catch(e){document.querySelector("#copy").textContent="Copy unavailable"}});
+</script></body></html>
